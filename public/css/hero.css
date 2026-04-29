@@ -1,0 +1,171 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 70% 50%, #0a1f3f, #03050a 80%);
+
+}
+
+
+
+
+/* ===== FONDO ===== */
+.hero-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 50%, #0a1f3f, #03050a 80%);
+    z-index: 1;
+}
+
+/* ===== OVERLAY ===== */
+.hero-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+
+    background: radial-gradient(
+        circle at center,
+        rgba(3,5,10,0.2),
+        rgba(3,5,10,0.6)
+    );
+}
+
+
+/* ===== CONTENIDO ===== */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 650px;
+    color: #fff;
+    margin-left: -40%; 
+}
+
+/* ===== TITULO ===== */
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+
+    background: linear-gradient(90deg, #ffffff 20%, #00d4ff 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 10px rgba(0,212,255,0.4),
+        0 0 30px rgba(0,212,255,0.2);
+}
+
+/* Palabra IoT */
+.hero h1 span {
+    background: linear-gradient(90deg, #00d4ff, #007cf0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 25px rgba(0,212,255,0.9),
+        0 0 50px rgba(0,212,255,0.4);
+}
+
+/* ===== TEXTO ===== */
+.hero p {
+    margin: 25px 0;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.85);
+}
+
+/* ===== BOTONES ===== */
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00d4ff, #007cf0);
+    padding: 14px 30px;
+    border-radius: 40px;
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-shadow: 0 0 25px rgba(0,212,255,0.6);
+}
+
+.btn-secondary {
+    border: 1px solid rgba(0,212,255,0.6);
+    padding: 14px 30px;
+    border-radius: 40px;
+    margin-left: 12px;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ===== CAPA 3D ===== */
+#canvas-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none; /* 🔥 IMPORTANTE */
+}
+
+/* Ajuste de capas */
+.hero-bg { z-index: 1; }
+.hero-overlay { z-index: 3; }
+.hero-content { z-index: 4; }
+
+
+/* ===== VIDEO DE FONDO ===== */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 110%;  /* 🔥 EXTRA para eliminar bordes */
+    height: 110%;
+
+    transform: translate(-5%, -5%); /* 🔥 centra y elimina cortes */
+
+    object-fit: cover;
+
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 2s ease;
+
+    filter: brightness(100%) contrast(200%);
+}
+/* ===== TRANSICIÓN HERO → SECCIÓN ===== */
+.hero::before {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 250px; /* 🔥 más alto */
+
+    background: linear-gradient(
+        to bottom,
+        rgba(3,5,10,0),
+        rgba(3,5,10,0.7),
+        rgba(3,5,10,1)
+    );
+
+    z-index: 4;
+    pointer-events: none;
+}

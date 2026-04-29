@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# 🔥 NO procesar archivos reales (imagenes, css, js, etc)
+RewriteCond %{REQUEST_URI} \.(png|jpg|jpeg|gif|css|js|svg|webp)$ [NC]
+RewriteRule ^ - [L]
+
+# 🔥 NO procesar si el archivo o carpeta existe
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 🔥 TODO lo demás → MVC
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]

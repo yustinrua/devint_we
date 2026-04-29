@@ -1,0 +1,1524 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+html, body {
+    overflow-x: hidden;
+}
+
+/* ===== BACKGROUND GLOBAL (HEREDADO DEL HERO) ===== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    position: relative;
+
+    background: radial-gradient(
+        circle at 70% 50%,
+        #0a1f3f,
+        #03050a 80%
+    );
+}
+
+/* CAPA DE LUZ (igual hero) */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(
+        circle at 30% 50%,
+        rgba(0, 212, 255, 0.12),
+        rgba(0, 212, 255, 0.03) 30%,
+        transparent 70%
+    );
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* GRID TECNOLÓGICO */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background-image: radial-gradient(rgba(0,212,255,0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+
+    opacity: 0.15;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===== SECCIONES (SIN CAJAS) ===== */
+.dv-trust,
+.dv-flow,
+.dv-sectors,
+.dv-demo,
+.dv-sol,
+.dv-custom,
+.dv-timeline,
+.dv-cta {
+
+    position: relative;
+    z-index: 1;
+
+    max-width: 1200px;
+    margin: 140px auto;
+    padding: 40px 20px;
+
+    background: transparent;
+}
+
+/* ===================================== */
+/* ===== TRUST (VALIDACIÓN PROFESIONAL) ===== */
+/* ===================================== */
+
+/* ===== TRUST SOBRE HERO ===== */
+.dv-trust {
+    position: relative;
+    max-width: 1200px;
+
+margin-top: -60px; 
+    padding: 0 20px;
+
+    z-index: 10;
+}
+
+/* ATMÓSFERA LOCAL */
+.dv-trust::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+
+    background: radial-gradient(
+        circle,
+        rgba(0,212,255,0.08),
+        transparent 70%
+    );
+
+    z-index: -1;
+}
+
+/* CONTENEDOR */
+.dv-trust-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== TARJETAS ORGÁNICAS ===== */
+.dv-trust-card {
+    position: absolute;
+    width: 280px;
+    padding: 40px 30px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.06),
+        rgba(255,255,255,0.02)
+    );
+
+    backdrop-filter: blur(14px);
+
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+
+    transition: 0.6s ease;
+
+    opacity: 0;
+    transform: translateY(80px);
+    z-index: 11;
+}
+
+/* POSICIÓN ORGÁNICA */
+.dv-card-1 {
+    top: 0;
+    left: 5%;
+}
+
+.dv-card-2 {
+    top: 80px;
+    left: 35%;
+}
+
+.dv-card-3 {
+    top: 40px;
+    right: 10%;
+}
+
+/* TEXTO */
+.dv-trust-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.dv-trust-card p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    line-height: 1.5;
+}
+
+/* ===== ICONOS TÉCNICOS ===== */
+/* BASE ICONO */
+.dv-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+
+    border: 2px solid #00d4ff;
+    border-radius: 50%;
+
+    position: relative;
+
+    opacity: 0;
+    transform: scale(0.6);
+
+    /* animación continua */
+    animation: dvPulseIcon 3s infinite ease-in-out;
+}
+
+/* ANIMACIÓN SUAVE */
+@keyframes dvPulseIcon {
+    0% {
+        box-shadow: 0 0 0 rgba(0,212,255,0.2);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(0,212,255,0.6);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(0,212,255,0.2);
+    }
+}
+
+/* DETALLE INTERNO MOVIMIENTO */
+.dv-icon::after {
+    animation: dvRotate 6s linear infinite;
+}
+
+@keyframes dvRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ICONO 1 */
+.dv-i1::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #00d4ff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* ICONO 2 */
+.dv-i2::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    width: 4px;
+    height: 15px;
+    background: #00d4ff;
+
+    box-shadow:
+        8px -5px 0 #00d4ff,
+        16px -10px 0 #00d4ff;
+}
+
+/* ICONO 3 */
+.dv-i3::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #00d4ff;
+    top: 6px;
+    left: 10px;
+
+    box-shadow:
+        5px 5px 0 rgba(0,212,255,0.4),
+        10px 10px 0 rgba(0,212,255,0.2);
+}
+
+/* ===== SCROLL ANIMACIÓN ===== */
+.dv-trust-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dv-icon.show {
+    opacity: 1;
+    transform: scale(1);
+    transition: 0.6s ease;
+}
+
+.dv-card-1.show { transition-delay: 0.2s; }
+.dv-card-2.show { transition-delay: 0.4s; }
+.dv-card-3.show { transition-delay: 0.6s; }
+
+
+
+
+/* ===================================== */
+/* ===== RESPONSIVE ===== */
+/* ===================================== */
+
+@media (max-width: 900px) {
+
+    .dv-trust {
+        height: auto;
+    }
+
+    .dv-trust-card {
+        position: relative;
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+}
+
+/* ===================================== */
+/* ===== FLOW SECTION DEVINT ===== */
+/* ===================================== */
+
+.dv-flow {
+    position: relative;
+    max-width: 1200px;
+    margin: 200px auto;
+    padding: 100px 20px;
+}
+
+/* CONTENEDOR */
+.dv-flow-container {
+    position: relative;
+    width: 100%;
+    height: 420px;
+}
+
+/* ===================================== */
+/* ===== NODOS ===== */
+/* ===================================== */
+
+.dv-node {
+    position: absolute;
+    width: 240px;
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(60px);
+
+    transition: 0.6s ease;
+}
+
+/* POSICIONES ORGÁNICAS */
+.dv-node-1 {
+    left: 0;
+    top: 220px;
+}
+
+.dv-node-2 {
+    left: 40%;
+    top: 0;
+}
+
+.dv-node-3 {
+    right: 0;
+    top: 220px;
+}
+
+/* ===================================== */
+/* ===== NÚCLEO (CÍRCULO IOT) ===== */
+/* ===================================== */
+
+.dv-node-core {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+    border: 2px solid #00d4ff;
+
+    position: relative;
+
+    box-shadow: 0 0 25px rgba(0,212,255,0.3);
+
+    transition: 0.5s;
+}
+
+/* ANILLO SENSOR */
+.dv-node-core span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(0,212,255,0.3);
+
+    animation: none; /* 🔥 controlado por scroll */
+}
+
+/* ===================================== */
+/* ===== ICONOS DIFERENCIADOS ===== */
+/* ===================================== */
+
+/* CAPTURA */
+.dv-capture::before {
+    content: "";
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+    background: #00d4ff;
+    border-radius: 50%;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* PROCESAMIENTO */
+.dv-process::before {
+    content: "";
+    position: absolute;
+
+    width: 20px;
+    height: 2px;
+    background: #00d4ff;
+
+    top: 50%;
+    left: 30%;
+
+    box-shadow:
+        10px -6px 0 #00d4ff,
+        10px 6px 0 #00d4ff;
+}
+
+/* DECISIÓN */
+.dv-decision::before {
+    content: "";
+    position: absolute;
+
+    width: 14px;
+    height: 8px;
+
+    border-left: 2px solid #00d4ff;
+    border-bottom: 2px solid #00d4ff;
+
+    transform: rotate(-45deg);
+
+    top: 45%;
+    left: 40%;
+}
+
+/* ===================================== */
+/* ===== TEXTO ===== */
+/* ===================================== */
+
+.dv-node h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.dv-node p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    line-height: 1.4;
+}
+
+/* ===================================== */
+/* ===== LÍNEA SVG ===== */
+/* ===================================== */
+
+.dv-flow-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.dv-line-path {
+    fill: none;
+    stroke: rgba(0,212,255,0.3);
+    stroke-width: 2;
+
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+
+    transition: stroke-dashoffset 1.5s ease;
+}
+
+/* ACTIVACIÓN */
+.dv-line-path.show {
+    stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 8px #00d4ff);
+}
+
+/* ===================================== */
+/* ===== ESTADOS ACTIVOS (SCROLL) ===== */
+/* ===================================== */
+
+.dv-node.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* NÚCLEO ACTIVO */
+.dv-node.show .dv-node-core {
+    box-shadow: 0 0 40px rgba(0,212,255,0.7);
+}
+
+/* ACTIVAR ONDA SOLO CUANDO ESTÁ VISIBLE */
+.dv-node.show .dv-node-core span {
+    animation: dvWave 2.5s infinite;
+}
+
+/* ===================================== */
+/* ===== ANIMACIONES ===== */
+/* ===================================== */
+
+/* ONDA SENSOR */
+@keyframes dvWave {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    70% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ===================================== */
+/* ===== RESPONSIVE ===== */
+/* ===================================== */
+
+@media (max-width: 900px) {
+
+    .dv-flow-container {
+        height: auto;
+    }
+
+    .dv-node {
+        position: relative;
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    .dv-node-1,
+    .dv-node-2,
+    .dv-node-3 {
+        left: auto;
+        right: auto;
+        top: auto;
+    }
+
+    .dv-flow-lines {
+        display: none;
+    }
+}
+
+/* ===== SECCIÓN ===== */
+/* ============================= */
+/* ===== SECTORS CORREGIDO ===== */
+/* ============================= */
+
+.dv-sectors {
+    position: relative;
+    height: auto;
+    margin-top: 300px;
+    padding-top: 120px;
+}
+
+/* HEADER */
+.dv-sectors-header {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    z-index: 20;
+}
+
+.dv-title {
+    font-size: 3.2rem;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+.dv-title span {
+    background: linear-gradient(90deg, #00d4ff, #007cf0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 0 20px rgba(0,212,255,0.5),
+        0 0 40px rgba(0,212,255,0.2);
+}
+
+/* STICKY */
+.dv-sectors-sticky {
+    position: sticky;
+    top: 120px;
+    height: 80vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    perspective: 1600px;
+    overflow: hidden;
+}
+
+/* TRACK */
+.dv-sectors-track {
+    position: relative;
+    width: 100%;
+    height: 400px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform-style: preserve-3d;
+}
+
+/* ===== CARDS ===== */
+.dv-sector {
+    position: absolute;
+
+    width: 350px;
+    height: 390px;
+
+    border-radius: 25px;
+    overflow: hidden;
+
+    text-decoration: none;
+    color: #fff;
+
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(12px);
+
+    transition: 
+        transform 0.6s cubic-bezier(.22,1,.36,1),
+        opacity 0.4s ease,
+        box-shadow 0.4s ease;
+
+    will-change: transform;
+}
+
+/* TEXTO */
+.dv-sector h3 {
+    position: absolute;
+    bottom: 70px;
+    left: 25px;
+    font-size: 1.5rem;
+    color: var(--color);
+}
+
+.dv-sector p {
+    position: absolute;
+    bottom: 35px;
+    left: 25px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* ICONO */
+.dv-sector .dv-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+    border: 2px solid var(--color);
+
+    box-shadow: 0 0 15px var(--color);
+    opacity: 0.7;
+}
+
+/* FONDO */
+.dv-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0.25; /* 🔥 importante para no saturar */
+    z-index: 1;
+
+    transition: 0.4s ease;
+}
+
+/* PARTICLES */
+.dv-particles {
+    position: absolute;
+    inset: 0;
+
+    background-image: radial-gradient(var(--color) 1.5px, transparent 1px);
+    background-size: 25px 25px;
+
+    opacity: 0;
+    z-index: 2;
+
+    transition: 0.4s;
+}
+
+/* HOVER GENERAL */
+.dv-sector:hover {
+    transform: scale(1.05);
+}
+
+.dv-sector:hover .dv-particles {
+    opacity: 0.5;
+    animation: particlesMove 6s linear infinite;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes particlesMove {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(10px,-10px); }
+    100% { transform: translate(0,0); }
+}
+
+/* ===== COLORES ===== */
+.dv-sector.agro { --color: #00ff9c; }
+.dv-sector.energia { --color: #ffc400; }
+.dv-sector.industria { --color: #00aaff; }
+.dv-sector.logistica { --color: #ff6a00; }
+.dv-sector.domotica { --color: #b400ff; }
+
+/* ===== CARD ACTIVA ===== */
+.dv-sector.active {
+    transform: scale(1.1);
+        z-index: 999;
+
+
+    /* CONTORNO DINÁMICO */
+    box-shadow:
+        0 0 30px var(--color),
+        0 0 80px color-mix(in srgb, var(--color) 40%, transparent),
+        0 0 140px color-mix(in srgb, var(--color) 20%, transparent);
+
+    border: 1px solid color-mix(in srgb, var(--color) 60%, transparent);
+}
+
+.dv-sector.active::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 32px;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        var(--color),
+        transparent
+    );
+
+    opacity: 0.4;
+    filter: blur(10px);
+
+    z-index: 0;
+    animation: dvBorderFlow 4s linear infinite;
+}
+
+/* OTRAS CARDS */
+.dv-sector:not(.active) {
+    opacity: 0.6;
+}
+
+/* ===== NAV ===== */
+.dv-nav {
+    position: absolute;
+    width: 600px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: space-between;
+
+    z-index: 20;
+}
+
+.dv-arrow {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.dv-arrow:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+
+/* ICONOS FLECHA */
+.dv-prev::before,
+.dv-next::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #00d4ff;
+    border-right: 2px solid #00d4ff;
+    top: 50%;
+    left: 50%;
+}
+
+.dv-prev::before {
+    transform: translate(-30%, -50%) rotate(-135deg);
+}
+
+.dv-next::before {
+    transform: translate(-70%, -50%) rotate(45deg);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+    .dv-sectors {
+        height: auto;
+    }
+
+    .dv-sectors-sticky {
+        position: relative;
+        height: auto;
+    }
+
+    .dv-sectors-track {
+        flex-direction: column;
+        height: auto;
+        transform: none !important;
+    }
+
+    .dv-sector {
+        position: relative;
+        width: 90%;
+        margin-bottom: 20px;
+        transform: none !important;
+    }
+
+    .dv-nav {
+        display: none;
+    }
+}
+
+
+/* ===== COLOR DINÁMICO GLOBAL ===== */
+.dv-sectors-track {
+    --active-color: #00d4ff; /* fallback */
+
+    position: relative;
+}
+
+/* GLOW CENTRAL */
+.dv-sectors-track::before {
+    content: "";
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--active-color) 40%, transparent),
+        transparent 70%
+    );
+
+    filter: blur(80px);
+    z-index: 0;
+
+    transition: 0.5s ease;
+}
+
+/* LÍNEA / TRACK */
+.dv-sectors-track::after {
+    content: "";
+    position: absolute;
+
+    width: 600px;
+    height: 2px;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--active-color),
+        transparent
+    );
+
+    opacity: 0.6;
+    box-shadow: 0 0 20px var(--active-color);
+
+    transition: 0.4s ease;
+}
+
+.dv-sector:hover .dv-bg {
+    opacity: 0.45;
+    transform: scale(1.05);
+}
+
+
+@keyframes dvBorderFlow {
+    0% {
+        transform: rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+@media (max-width: 1024px) {
+
+    .dv-sector {
+        width: 300px;
+        height: 360px;
+    }
+
+    .dv-sector.active {
+        transform: scale(1.12);
+    }
+
+    .dv-sector h3 {
+        font-size: 1.5rem;
+    }
+
+    .dv-sector p {
+        font-size: 0.9rem;
+    }
+
+}
+@media (max-width: 480px) {
+
+    .dv-sector {
+        height: 230px;
+        border-radius: 24px;
+    }
+
+    .dv-title {
+        font-size: 1.8rem;
+    }
+
+    .dv-sector h3 {
+        font-size: 1.1rem;
+    }
+
+    .dv-sector p {
+        font-size: 0.75rem;
+    }
+
+}
+@media (max-width: 768px) {
+
+    /* 🔥 QUITAR CARRUSEL */
+    .dv-sectors {
+        height: auto;
+        margin-top: 200px;
+    }
+
+    .dv-sectors-sticky {
+        position: relative;
+        height: auto;
+        overflow: visible;
+    }
+
+    .dv-sectors-track {
+        transform: none !important;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+
+        perspective: none;
+    }
+
+    /* 🔥 TARJETAS */
+    .dv-sector {
+        width: 90%;
+        height: 260px;
+
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    /* 🔥 TEXTO */
+    .dv-sector h3 {
+        font-size: 1.3rem;
+        bottom: 60px;
+    }
+
+    .dv-sector p {
+        font-size: 0.85rem;
+        bottom: 30px;
+    }
+
+    /* 🔥 ICONO */
+    .dv-sector .dv-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* 🔥 NAV OCULTO */
+    .dv-nav {
+        display: none;
+    }
+
+}
+/* ===== FIN SECTORS ===== */
+/* ===== NUEVO SISTEMA LIBRO (LIMPIO) ===== */
+
+/* ===== LAYOUT ===== */
+.dv-cases-split {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+
+.dv-cases-info {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* 🔥 separa elementos internos */
+    padding-left: 40px
+    
+}
+
+.dv-cases-info p {
+    font-size: 1rem;
+    line-height: 1.7;
+
+    opacity: 0.85; /* 🔥 más visible */
+
+    color: rgba(255,255,255,0.85);
+}
+
+.dv-book {
+    
+    
+    position: relative;
+    width: 65%;
+    margin-right: 80px;
+
+  
+}
+
+/* ===== CONTENEDOR 3D ===== */
+.dv-book-container {
+    height: 500px;
+    max-width: 720px; /* 🔥 controla ancho */
+
+    margin-left: auto; /* lo mantiene a la derecha */
+        perspective: 2000px;
+    transform: translateY(-40px);
+}
+
+
+.dv-book-container::after {
+    content: "";
+    position: absolute;
+
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 80%;
+    height: 40px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(0,0,0,0.6),
+        transparent
+    );
+
+    filter: blur(20px);
+}
+
+/* ===== LIBRO ===== */
+/* ===================================================== */
+/* ===== LAYOUT GENERAL ===== */
+/* ===================================================== */
+
+.dv-cases-split {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: space-between;
+    padding:  40px;
+}
+
+/* TEXTO */
+.dv-cases-info {
+    width: 35%;
+    padding-left: 60px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* LIBRO */
+.dv-book {
+    width: 65%;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+/* ===================================================== */
+/* ===== CONTENEDOR LIBRO (PASTA DURA) ===== */
+/* ===================================================== */
+
+.dv-book-container {
+    height: 550px;
+    max-width: 800px;
+    width: 100%;
+
+    perspective: 2000px;
+    transform: translateY(-30px);
+
+    padding: 18px;
+
+    background: linear-gradient(180deg, #0b1a2f, #050910);
+    border-radius: 18px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.9),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* SOMBRA BASE LIBRO */
+.dv-book-container::after {
+    content: "";
+    position: absolute;
+
+    bottom: -65px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 80%;
+    height: 40px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(0,0,0,0.6),
+        transparent
+    );
+
+    filter: blur(20px);
+}
+
+/* ===================================================== */
+/* ===== LIBRO INTERNO ===== */
+/* ===================================================== */
+
+.book {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+    transform-style: preserve-3d;
+
+    background: #0f172a;
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 0 40px rgba(0,0,0,0.6);
+}
+
+/* EFECTO GROSOR */
+.book::after {
+    content: "";
+    position: absolute;
+
+    right: -6px;
+    top: 10px;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.03);
+
+    z-index: -1;
+}
+
+/* ===================================================== */
+/* ===== SPREAD ===== */
+/* ===================================================== */
+
+.spread {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    aspect-ratio: 16 / 9;
+}
+
+/* LOMO */
+.spread::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+
+    width: 26px;
+    height: 100%;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.95),
+        rgba(255,255,255,0.08),
+        rgba(0,0,0,0.95)
+    );
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    z-index: 5;
+}
+
+/* ===================================================== */
+/* ===== PÁGINAS ===== */
+/* ===================================================== */
+
+.page {
+    width: 50%;
+    height: 100%;
+    padding: 50px 40px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2)),
+        radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+
+    background-size: 100% 100%, 4px 4px;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        inset 0 0 40px rgba(0,0,0,0.7),
+        0 30px 80px rgba(0,0,0,0.9);
+
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+/* IZQUIERDA */
+.page.left {
+    border-right: none;
+}
+
+/* SOMBRA INTERNA IZQUIERDA */
+.page.left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.5),
+        transparent 40%
+    );
+
+    opacity: 0.4;
+}
+
+/* DERECHA */
+.page.right {
+    border-left: none;
+
+    transform-origin: left;
+    transform-style: preserve-3d;
+
+    transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ===================================================== */
+/* ===== ANIMACIÓN LIBRO REAL ===== */
+/* ===================================================== */
+
+.page.right.flip {
+    transform: rotateY(-180deg) rotateZ(-2deg) scaleX(0.98);
+    filter: brightness(0.95);
+}
+
+/* CURVATURA (LUZ PAPEL) */
+.page.right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to left,
+        rgba(255,255,255,0.08),
+        transparent 40%
+    );
+
+    opacity: 0;
+    transition: 1.2s ease;
+}
+
+/* SOMBRA PROFUNDA */
+.page.right::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to left,
+        rgba(0,0,0,0.7),
+        transparent 60%
+    );
+
+    opacity: 0;
+    transition: 1.2s ease;
+}
+
+/* ACTIVACIÓN */
+.page.right.flip::before,
+.page.right.flip::after {
+    opacity: 1;
+}
+
+/* ===================================================== */
+/* ===== CONTENIDO ===== */
+/* ===================================================== */
+
+.dv-page-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dv-page-text h2 {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* ===================================================== */
+/* ===== IMÁGENES ===== */
+/* ===================================================== */
+
+.dv-page-image {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    display: flex;
+}
+
+.dv-page-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+
+    transform: scale(1.02);
+}
+
+/* ===================================================== */
+/* ===== ANIMACIÓN CONTENIDO ===== */
+/* ===================================================== */
+
+.dv-page-text,
+.dv-page-image {
+    opacity: 0;
+    transform: translateY(20px);
+
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.dv-page-text { animation-delay: 0.2s; }
+.dv-page-image { animation-delay: 0.1s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================================== */
+/* ===== NAVEGACIÓN ===== */
+/* ===================================================== */
+
+.dv-book-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    justify-content: space-between;
+
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.dv-book-nav button {
+    pointer-events: auto;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(6px);
+
+    color: rgba(255,255,255,0.7);
+    font-size: 18px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dv-book-nav button:hover {
+    transform: scale(1.1);
+    border-color: rgba(0,212,255,0.6);
+    color: #00d4ff;
+    box-shadow: 0 0 12px rgba(0,212,255,0.3);
+}
+
+.dv-prev-page { margin-left: -20px; }
+.dv-next-page { margin-right: -20px; }
+
+/* ===================================================== */
+/* ===== RESPONSIVE ===== */
+/* ===================================================== */
+
+@media (max-width: 1024px) {
+
+    .dv-cases-split {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .dv-cases-info {
+        width: 100%;
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .dv-book {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .dv-book-container {
+        height: 380px;
+        transform: none;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .dv-cases-split {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .dv-book {
+        width: 100%;
+    }
+
+    .dv-book-container {
+        height: auto;
+        padding: 12px;
+    }
+
+    /* 🔥 UNA SOLA PÁGINA (SIN BUGS) */
+    .spread {
+        display: block;
+    }
+
+    .page {
+        width: 100%;
+        height: auto;
+    }
+
+    .spread::before {
+        display: none;
+    }
+
+    .dv-page-image img {
+        height: 240px;
+    }
+
+    .dv-title {
+        font-size: 2rem;
+    }
+
+    .dv-page-text h2 {
+        font-size: 1.1rem;
+    }
+}
